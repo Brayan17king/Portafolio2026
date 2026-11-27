@@ -39,6 +39,21 @@ export interface MusicEntry {
 // TODO: rating (1-5) and review are placeholders — replace with your real rating and a short first-person
 // note per book. Confirm/correct the publication years marked with a comment.
 export const books: BookEntry[] = [
+  // Current read — kept first so it's the card visitors land on.
+  {
+    title: { es: "Orgullo y prejuicio", en: "Pride and Prejudice" },
+    author: "Jane Austen",
+    year: 1813,
+    genre: { es: "Clásico", en: "Classic" },
+    rating: 0,
+    status: "reading",
+    synopsis: {
+      es: "En la Inglaterra rural de principios del siglo XIX, Elizabeth Bennet, ingeniosa y de juicio rápido, choca con el orgulloso señor Darcy. Entre malentendidos, presiones familiares y la obligación de casarse bien, ambos tendrán que revisar la primera impresión que se formaron del otro.",
+      en: "In rural early-nineteenth-century England, the quick-witted Elizabeth Bennet clashes with the proud Mr. Darcy. Amid misunderstandings, family pressure and the expectation to marry well, both must rethink the first impression they formed of each other.",
+    },
+    review: { es: "Pendiente: agrega tu reseña.", en: "Pending: add your own review." },
+    coverUrl: "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/9c/be/39/9cbe3996-6cc4-2915-b193-d862225fdbce/9788491059981.jpg/1200x1200bb.jpg",
+  },
   {
     title: { es: "Crimen y castigo", en: "Crime and Punishment" },
     author: "Fiódor Dostoyevski",
@@ -175,6 +190,20 @@ export const books: BookEntry[] = [
     },
     review: { es: "Pendiente: agrega tu reseña.", en: "Pending: add your own review." },
     coverUrl: "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/cd/02/51/cd0251ba-44ff-0de2-e0e7-4dbf2907c313/9788439729952.jpg/1200x1200bb.jpg",
+  },
+  {
+    title: { es: "Doce cuentos peregrinos", en: "Strange Pilgrims" },
+    author: "Gabriel García Márquez",
+    year: 1992,
+    genre: { es: "Cuentos", en: "Short stories" },
+    rating: 4.5,
+    status: "finished",
+    synopsis: {
+      es: "Doce relatos sobre latinoamericanos en Europa —Barcelona, Ginebra, Roma, París— escritos a lo largo de casi veinte años. Entre lo cotidiano y lo extraño, cada historia retrata el desarraigo, la nostalgia y los encuentros inesperados de quienes viven lejos de casa.",
+      en: "Twelve stories about Latin Americans in Europe —Barcelona, Geneva, Rome, Paris— written over nearly twenty years. Moving between the everyday and the uncanny, each one captures the uprooting, nostalgia and unexpected encounters of people living far from home.",
+    },
+    review: { es: "Pendiente: agrega tu reseña.", en: "Pending: add your own review." },
+    coverUrl: "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c5/de/df/c5dedfca-1887-4ec9-3de4-6849c3aad359/9788439729976.jpg/1200x1200bb.jpg",
   },
   {
     title: { es: "El otoño del patriarca", en: "The Autumn of the Patriarch" },
