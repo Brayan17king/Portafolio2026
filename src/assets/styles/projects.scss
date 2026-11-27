@@ -14,6 +14,41 @@
   --color-background-300: #0a1c30;
 }
 
+// Portal PRO's own palette: navy header and the royal-blue sign-in button.
+.project-portalpro {
+  --color-text-400: rgb(255, 255, 255);
+  --color-text-300: rgb(195, 205, 224);
+
+  --color-accent-400: #3554d1;
+  --color-accent-text-400: white;
+
+  --color-hover: #0c1c36;
+
+  --color-grayscale-500: #2a4170;
+  --color-grayscale-400: #2a4170;
+
+  --color-background-400: #14284a;
+  --color-background-300: #0c1c36;
+}
+
+// IPS brand: red on light gray, like its own sign-in screen.
+.project-ips {
+  --color-text-400: #1f1f22;
+  --color-text-300: #5c6068;
+
+  --color-accent-400: #d71920;
+  --color-accent-text-400: white;
+
+  --color-hover: #1f1f22;
+  --color-hover-text: #ffffff;
+
+  --color-grayscale-500: #dcdfe4;
+  --color-grayscale-400: #dcdfe4;
+
+  --color-background-400: #eef0f3;
+  --color-background-300: #ffffff;
+}
+
 .project-quibbo {
   --color-text-400: rgb(20, 29, 37);
   --color-text-300: rgb(72, 85, 97);

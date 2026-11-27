@@ -111,6 +111,21 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
       background-color: #ee352c;
       color: white;
     }
+
+    &-csharp {
+      background-color: #68217a;
+      color: white;
+    }
+
+    &-vbnet {
+      background-color: #1e5aa8;
+      color: white;
+    }
+
+    &-azure {
+      background-color: #0063b1;
+      color: white;
+    }
   }
 }
 </style>

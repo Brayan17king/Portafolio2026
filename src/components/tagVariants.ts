@@ -16,7 +16,10 @@ export type TagVariant =
   | "flutter"
   | "dotnet"
   | "firebase"
-  | "sqlserver";
+  | "sqlserver"
+  | "csharp"
+  | "vbnet"
+  | "azure";
 
 export const tagLabels = {
   three: "Three.js",
@@ -37,4 +40,7 @@ export const tagLabels = {
   dotnet: ".NET",
   firebase: "Firebase",
   sqlserver: "SQL Server",
+  csharp: "C#",
+  vbnet: "VB.NET",
+  azure: "Azure",
 } as const satisfies Record<TagVariant, string>;
