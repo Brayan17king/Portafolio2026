@@ -37,7 +37,18 @@ export default defineConfig({
         inlineDynamicImports: false,
         assetFileNames: "assets/[hash].[ext]",
         entryFileNames: "chunks/[name]-[hash].js",
-        chunkFileNames: "chunks/[hash].js",
+        chunkFileNames: "chunks/[name]-[hash].js",
+        // The 3D hero needs these libraries on first load, so splitting them
+        // doesn't shrink the total download — it lets them download in
+        // parallel and stay cached across deploys, since a content or style
+        // change only invalidates the small app chunk.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/[\\/]node_modules[\\/]three[\\/]/.test(id)) return "vendor-three";
+          if (/[\\/]node_modules[\\/]gsap[\\/]/.test(id)) return "vendor-gsap";
+          if (/[\\/]node_modules[\\/](@vue|vue)[\\/]/.test(id)) return "vendor-vue";
+          return "vendor";
+        },
       },
     },
   },
