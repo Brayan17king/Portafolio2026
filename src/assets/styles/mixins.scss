@@ -58,3 +58,10 @@ $media-direction: min;
     @content;
   }
 }
+
+// Phones held sideways: landscape but too short for the regular HUD sizing.
+@mixin landscape-small {
+  @media (orientation: landscape) and (max-height: 479px) {
+    @content;
+  }
+}

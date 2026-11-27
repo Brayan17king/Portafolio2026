@@ -28,6 +28,7 @@ export default {
       props: {
         type: "image",
         src: leapp1,
+        cropOnMobile: true,
         alt: "LE App login screen",
         caption: "Login",
       },
@@ -37,6 +38,7 @@ export default {
       props: {
         type: "image",
         src: leapp2,
+        cropOnMobile: true,
         alt: "Institutional news feed",
         caption: "Institutional news",
       },
@@ -46,6 +48,7 @@ export default {
       props: {
         type: "image",
         src: leapp3,
+        cropOnMobile: true,
         alt: "Digital ID card with QR code",
         caption: "Digital ID card with QR",
       },
@@ -55,6 +58,7 @@ export default {
       props: {
         type: "image",
         src: leapp4,
+        cropOnMobile: true,
         alt: "Chat with Emily, the virtual assistant",
         caption: "Virtual assistant",
       },
@@ -64,6 +68,7 @@ export default {
       props: {
         type: "image",
         src: leapp5,
+        cropOnMobile: true,
         alt: "User profile",
         caption: "User profile",
       },

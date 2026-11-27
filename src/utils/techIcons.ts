@@ -4,6 +4,7 @@ import {
   siCss,
   siDart,
   siDotnet,
+  siFirebase,
   siFlutter,
   siGit,
   siGithub,
@@ -93,4 +94,5 @@ export const TECH_ICONS: Record<string, TechIconEntry> = {
   mysql: singlePath("0 0 24 24", siMysql.path, siMysql.hex),
   jsonwebtokens: singlePath("0 0 24 24", siJsonwebtokens.path, siJsonwebtokens.hex),
   bootstrap: singlePath("0 0 24 24", siBootstrap.path, siBootstrap.hex),
+  firebase: singlePath("0 0 24 24", siFirebase.path, siFirebase.hex),
 };

@@ -14,6 +14,10 @@ export interface Props {
   alt?: string;
   caption?: string;
   index: number;
+  // For wide frames whose subject is a narrow, centered phone screenshot:
+  // below the `sm` breakpoint the frame switches to a taller 4:5 crop so the
+  // phone fills the width instead of shrinking to a thumbnail.
+  cropOnMobile?: boolean;
 }
 
 const props = defineProps<Props>();
@@ -21,6 +25,7 @@ const props = defineProps<Props>();
 const wrapperClasses = computed(() => {
   return {
     "project-media": true,
+    "project-media-crop-mobile": props.cropOnMobile === true,
   };
 });
 
@@ -102,6 +107,14 @@ onMounted(async () => {
 
   @include mixins.mq("lg") {
     grid-column: 3 / 11;
+  }
+
+  &-crop-mobile {
+    aspect-ratio: 4 / 5;
+
+    @include mixins.mq("sm") {
+      aspect-ratio: 16 / 9;
+    }
   }
 
   &-caption {

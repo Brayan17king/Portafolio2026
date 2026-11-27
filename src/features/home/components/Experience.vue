@@ -9,8 +9,39 @@ import { LOCALE_DEFAULT } from "../../../i18n/constants";
 import { experience } from "../../../content/experience";
 import { TECH_ICONS } from "../../../utils/techIcons";
 import TechIcon from "../../../components/icons/TechIcon.vue";
+import { ensureContrast, mixHex } from "../../../utils/color";
+
+import type { ExperienceEntry } from "../../../content/experience";
 
 const currentLocale = computed(() => locale.value ?? LOCALE_DEFAULT);
+
+// Badges keep each tech's brand color for the icon, border and tint, but the
+// label must stay readable on the beige page: bright brands (JavaScript's
+// yellow, Vue's green…) are darkened toward the body text color until they
+// reach WCAG AA (4.5:1) against the badge's own tinted background.
+const PAGE_SURFACE = "#f5efe6"; // --color-beige-400
+const TEXT_DARK = "#2d2a24"; // --color-text-400
+const BADGE_TINT = 0.1; // matches the 10% color-mix in .experience-item-stack-tag
+const FALLBACK_TECH_HEX = "5f5646";
+
+const badgeStyle = (tech: ExperienceEntry["stack"][number]): Record<string, string> => {
+  const brand = `#${(tech.icon && TECH_ICONS[tech.icon]?.hex) || tech.hex || FALLBACK_TECH_HEX}`;
+
+  try {
+    const badgeBackground = mixHex(PAGE_SURFACE, brand, BADGE_TINT);
+    return {
+      "--tech-color": brand,
+      "--tech-text": ensureContrast(brand, badgeBackground, TEXT_DARK),
+    };
+  } catch (error) {
+    // A typo'd hex in content/experience.ts shouldn't take the whole section
+    // down: render that badge in the neutral fallback color instead.
+    if (import.meta.env.DEV) {
+      console.warn(`[Experience] Invalid color for "${tech.name}"`, error);
+    }
+    return { "--tech-color": `#${FALLBACK_TECH_HEX}`, "--tech-text": `#${FALLBACK_TECH_HEX}` };
+  }
+};
 
 const items = computed(() =>
   experience.map((entry) => {
@@ -64,7 +95,7 @@ onUnmounted(() => {
   <section class="experience">
     <div class="grid">
       <div class="experience-title">
-        <Banner class="experience-title-banner" :copy="t('selected')" size="sm" />
+        <Banner class="experience-title-banner" :copy="t('experience-eyebrow')" size="sm" />
         <h2 class="experience-title-copy">{{ t("experience") }}</h2>
         <p class="experience-title-description">{{ t("experience-copy") }}</p>
       </div>
@@ -103,7 +134,7 @@ onUnmounted(() => {
                 class="experience-item-stack-tag"
                 v-for="tech in item.stack"
                 :key="tech.name"
-                :style="{ '--tech-color': `#${(tech.icon && TECH_ICONS[tech.icon]?.hex) || tech.hex || '5f5646'}` }"
+                :style="badgeStyle(tech)"
               >
                 <TechIcon v-if="tech.icon" :name="tech.icon" :size="13" />
                 {{ tech.name }}
@@ -333,7 +364,7 @@ onUnmounted(() => {
         letter-spacing: 0.01em;
         padding: 3px var(--space-sm);
         border-radius: var(--radius-sm);
-        color: var(--tech-color);
+        color: var(--tech-text, var(--tech-color));
         background-color: color-mix(in srgb, var(--tech-color) 10%, var(--color-beige-400));
         border: var(--stroke-sm) solid color-mix(in srgb, var(--tech-color) 35%, transparent);
       }

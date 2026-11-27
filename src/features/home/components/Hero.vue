@@ -10,7 +10,7 @@ import { profile } from "../../../content/profile";
     <div class="hero-content grid">
       <div class="hero-content-inner" id="hero-content-inner">
         <div class="hero-content-copys">
-          <p class="hero-label">{{ profile.role }}</p>
+          <p class="hero-label">{{ t("hero-greeting") }}</p>
           <h1 id="hero-title" class="hero-title">{{ profile.firstName }}<br />{{ profile.lastName }}</h1>
           <Banner class="hero-banner" :copy="t('job-title')" v-if="!preloaderVisible" animated />
         </div>

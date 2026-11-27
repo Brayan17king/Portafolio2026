@@ -9,13 +9,30 @@ import { sizes } from "../../utils/sizes";
 
 const PARALLAX_INTENSITY = 1;
 const PARALLAX_SPEED = 0.6;
-const contactPosition = {
-  portrait: new Vector3(0, -8, 12),
-  landscape: new Vector3(0, -8.5, 9),
+const contactLandscape = {
+  position: new Vector3(0, -8.5, 9),
+  focus: new Vector3(0, -10.5, 0),
 };
-const contactFocus = {
-  portrait: new Vector3(0, -9.4, 0),
-  landscape: new Vector3(0, -10.5, 0),
+
+// Portrait contact framing. The heading, buttons and social links take a
+// fixed block of pixels at the top of the screen, so the avatar has to sit
+// lower and smaller on short phones than on tall ones, or its head ends up
+// behind the copy. Framing is interpolated by viewport aspect (height / width).
+const contactPortrait = {
+  tall: { aspect: 2.1, position: new Vector3(0, -6.7, 15), focus: new Vector3(0, -8, 0) },
+  // Short phones also nudge the avatar right, away from the left-aligned copy.
+  short: { aspect: 1.75, position: new Vector3(-0.4, -3.5, 20), focus: new Vector3(-0.4, -5.95, 0) },
+};
+const contactPortraitPosition = new Vector3();
+const contactPortraitFocus = new Vector3();
+
+const updateContactPortraitFraming = () => {
+  const { tall, short } = contactPortrait;
+  const aspect = sizes.height / Math.max(sizes.width, 1);
+  const t = Math.min(Math.max((aspect - short.aspect) / (tall.aspect - short.aspect), 0), 1);
+
+  contactPortraitPosition.lerpVectors(short.position, tall.position, t);
+  contactPortraitFocus.lerpVectors(short.focus, tall.focus, t);
 };
 
 const instance = new PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.01, 100);
@@ -55,21 +72,25 @@ const updateParallax = (object: Object3D) => {
 
 const calculateContactTransform = () => {
   const isLandscape = sizes.isLandscape;
-  const breakpoint = isLandscape ? "landscape" : "portrait";
   const isMd = sizes.matchMedia("md");
 
   const inProgress = 1 - sceneWeightsInOut.contact.in;
   const outProgress = sceneWeightsInOut.contact.out;
 
-  instance.position.copy(contactPosition[breakpoint]);
-  //instance.position.y += inProgress * (isMd ? 4 : 6);
-  //instance.position.y -= outProgress * (isMd ? 4 : 6);
-  if (isLandscape && isMd) {
+  if (!isLandscape) {
+    updateContactPortraitFraming();
+    instance.position.copy(contactPortraitPosition);
+    instance.lookAt(contactPortraitFocus);
+    return;
+  }
+
+  instance.position.copy(contactLandscape.position);
+  if (isMd) {
     instance.position.y += inProgress * 4;
     instance.position.y -= outProgress * 4;
   }
 
-  instance.lookAt(contactFocus[breakpoint]);
+  instance.lookAt(contactLandscape.focus);
 };
 
 const tick = () => {

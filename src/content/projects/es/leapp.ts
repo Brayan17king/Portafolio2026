@@ -28,6 +28,7 @@ export default {
       props: {
         type: "image",
         src: leapp1,
+        cropOnMobile: true,
         alt: "Inicio de sesión de LE App",
         caption: "Inicio de sesión",
       },
@@ -37,6 +38,7 @@ export default {
       props: {
         type: "image",
         src: leapp2,
+        cropOnMobile: true,
         alt: "Feed de noticias institucionales",
         caption: "Noticias institucionales",
       },
@@ -46,6 +48,7 @@ export default {
       props: {
         type: "image",
         src: leapp3,
+        cropOnMobile: true,
         alt: "Carnet digital con código QR",
         caption: "Carnet digital con QR",
       },
@@ -55,6 +58,7 @@ export default {
       props: {
         type: "image",
         src: leapp4,
+        cropOnMobile: true,
         alt: "Chat con el asistente virtual Emily",
         caption: "Asistente virtual",
       },
@@ -64,6 +68,7 @@ export default {
       props: {
         type: "image",
         src: leapp5,
+        cropOnMobile: true,
         alt: "Perfil de usuario",
         caption: "Perfil de usuario",
       },
